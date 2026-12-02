@@ -9,7 +9,7 @@ import 'package:islami_app/features/radio/model/reciter_model.dart';
 class RadioRepo {
   RadioRepo({http.Client? client}) : _client = client ?? createIPv4HttpClient();
   static const String _baseURL = 'https://www.mp3quran.net/api/v3';
-  static const String _language = 'en';
+  static const String _language = 'ar';
   static const Duration _timeOut = Duration(seconds: 15);
 
   final http.Client _client;
