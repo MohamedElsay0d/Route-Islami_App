@@ -43,4 +43,7 @@ abstract final class AppAssets {
 
   static const String radioMosque = 'assets/images/PNG/radio_mosque.png';
   static const String radioBars = 'assets/images/PNG/radio_bars.png';
+
+  static const String morningAzkar = 'assets/images/PNG/morning_azkar.png';
+  static const String eveningAzkar = 'assets/images/PNG/evening_azkar.png';
 }
