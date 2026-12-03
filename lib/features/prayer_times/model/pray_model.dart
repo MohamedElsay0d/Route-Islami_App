@@ -5,9 +5,6 @@ class PrayerModel {
   PrayerModel({required this.name, required this.time});
 
   factory PrayerModel.fromJson(Map<String, dynamic> json) {
-    return PrayerModel(
-      name: json['name'],
-      time: DateTime.parse(json['time']),
-    );
+    return PrayerModel(name: json['name'], time: DateTime.parse(json['time']));
   }
 }

@@ -21,14 +21,14 @@ class RadioListView extends StatelessWidget {
       return RadioMessageView(
         icon: Icons.error_outline,
         message: controller.radiosError!,
-        actionLabel: 'Retry',
+        actionLabel: 'إعادة المحاولة',
         onAction: controller.loadRadios,
       );
     }
     if (controller.radios.isEmpty) {
       return const RadioMessageView(
         icon: Icons.radio,
-        message: 'No radios found',
+        message: 'لا توجد إذاعات متاحة حاليًا',
       );
     }
     return ListView.separated(

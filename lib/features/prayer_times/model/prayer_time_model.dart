@@ -16,6 +16,14 @@ class PrayerTimesModel {
   final String hijriDate;
   final String weekday;
 
+  static const Map<String, String> _prayerNames = {
+    'Fajr': 'الفجر',
+    'Dhuhr': 'الظهر',
+    'Asr': 'العصر',
+    'Maghrib': 'المغرب',
+    'Isha': 'العشاء',
+  };
+
   factory PrayerTimesModel.fromJson(Map<String, dynamic> json) {
     final timings = json['timings'] as Map<String, dynamic>;
     final dateJson = json['date'] as Map<String, dynamic>;
@@ -25,26 +33,18 @@ class PrayerTimesModel {
 
     final date = _parseDate(gregorian['date'] as String);
 
-    const prayerNames = <String>[
-      'Fajr',
-      'Dhuhr',
-      'Asr',
-      'Maghrib',
-      'Isha',
-    ];
-
     return PrayerTimesModel(
       date: date,
       prayers: [
-        for (final name in prayerNames)
+        for (final entry in _prayerNames.entries)
           PrayerModel(
-            name: name,
-            time: _parseTime(timings[name] as String, date),
+            name: entry.value,
+            time: _parseTime(timings[entry.key] as String, date),
           ),
       ],
-      gregorianDate: DateFormat('dd MMM yyyy').format(date),
+      gregorianDate: DateFormat('dd MMM yyyy', 'ar').format(date),
       hijriDate: _formatHijriDate(hijri, hijriMonth),
-      weekday: DateFormat('EEEE').format(date),
+      weekday: DateFormat('EEEE', 'ar').format(date),
     );
   }
 
@@ -76,10 +76,10 @@ class PrayerTimesModel {
     Map<String, dynamic> hijri,
     Map<String, dynamic> month,
   ) {
-    final day = (hijri['day'] as String).padLeft(2, '0');
-    final monthName = (month['en'] as String).substring(0, 3);
+    final day = hijri['day'] as String;
+    final monthName = month['ar'] as String? ?? month['en'] as String;
     final year = hijri['year'] as String;
 
-    return '$day $monthName, $year';
+    return '$day $monthName $year هـ';
   }
 }

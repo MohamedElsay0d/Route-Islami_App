@@ -40,8 +40,7 @@ abstract final class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.azkar,
-        redirect: (context, state) =>
-            AppRoutes.azkarType(AzkarType.morning),
+        redirect: (context, state) => AppRoutes.azkarType(AzkarType.morning),
       ),
       GoRoute(
         path: '${AppRoutes.azkar}/:type',

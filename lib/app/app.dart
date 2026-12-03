@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:islami_app/app/router.dart';
 import 'package:islami_app/core/theme/app_theme.dart';
@@ -22,9 +23,7 @@ class IslamiApp extends StatelessWidget {
         Provider<QuranRepo>(create: (_) => QuranRepo()),
         Provider<HadethRepo>(create: (_) => HadethRepo()),
         Provider<RadioRepo>(create: (_) => RadioRepo()),
-        Provider<PrayerTimesRepo>(
-          create: (_) => PrayerTimesRepo(),
-        ),
+        Provider<PrayerTimesRepo>(create: (_) => PrayerTimesRepo()),
         ChangeNotifierProvider(
           create: (_) =>
               QuranController(QuranRepo(), RecentSurasRepo())..load(),
@@ -45,11 +44,18 @@ class IslamiApp extends StatelessWidget {
         minTextAdapt: true,
         builder: (context, child) {
           return MaterialApp.router(
-            title: "Islami",
+            title: 'سكينة',
             debugShowCheckedModeBanner: false,
             theme: AppTheme.light,
             darkTheme: AppTheme.dark,
-            themeMode: ThemeMode.system,
+            themeMode: ThemeMode.dark,
+            locale: const Locale('ar'),
+            supportedLocales: const [Locale('ar')],
+            localizationsDelegates: const [
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
             routerConfig: AppRouter.router,
           );
         },

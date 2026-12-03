@@ -9,9 +9,7 @@ import 'package:just_audio/just_audio.dart';
 
 class RadioController extends ChangeNotifier {
   RadioController(this._repo) {
-    _playerStateSubscription = _player.playerStateStream.listen(
-      _onPlayerState,
-    );
+    _playerStateSubscription = _player.playerStateStream.listen(_onPlayerState);
 
     _playerErrorSubscription = _player.playbackEventStream.listen(
       (_) {},
@@ -130,7 +128,7 @@ class RadioController extends ChangeNotifier {
       if (requestId != _playRequestId) return null;
 
       _resetPlayback();
-      return 'This radio station is not available right now.';
+      return 'هذه الإذاعة غير متاحة الآن.';
     }
   }
 
@@ -139,7 +137,8 @@ class RadioController extends ChangeNotifier {
     required MoshafModel moshaf,
     required int surahNumber,
   }) async {
-    final isSameSelection = _activeReciterId == reciter.id &&
+    final isSameSelection =
+        _activeReciterId == reciter.id &&
         _activeMoshafId == moshaf.id &&
         _activeSurahNumber == surahNumber;
 
@@ -172,7 +171,7 @@ class RadioController extends ChangeNotifier {
       if (requestId != _playRequestId) return null;
 
       _resetPlayback();
-      return 'This surah is not available right now.';
+      return 'هذه السورة غير متاحة الآن.';
     }
   }
 
@@ -211,7 +210,8 @@ class RadioController extends ChangeNotifier {
   }
 
   bool _clearActiveSource() {
-    final hadActiveSource = _activeRadioId != null ||
+    final hadActiveSource =
+        _activeRadioId != null ||
         _activeReciterId != null ||
         _activeMoshafId != null ||
         _activeSurahNumber != null;

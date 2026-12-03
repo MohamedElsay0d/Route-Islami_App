@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:islami_app/app/router.dart';
-import 'package:islami_app/core/constants/app_assets.dart';
 import 'package:islami_app/core/theme/app_colors.dart';
 import 'package:islami_app/core/theme/app_text_styles.dart';
 import 'package:islami_app/features/azkar/model/azkar_type.dart';
@@ -18,51 +17,44 @@ class AzkarSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Azkar',
-            style: AppTextStyles.titleMedium.copyWith(
-              color: AppColors.white,
-            ),
+            'الأذكار',
+            style: AppTextStyles.titleMedium.copyWith(color: AppColors.white),
           ),
           SizedBox(height: 10.h),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: _AzkarCard(
-                  imagePath: AppAssets.eveningAzkar,
-                  title: 'Evening Azkar',
-                  onTap: () => context.push(
-                    AppRoutes.azkarType(AzkarType.evening),
-                  ),
-                ),
-              ),
-              SizedBox(width: 14.w),
-              Expanded(
-                child: _AzkarCard(
-                  imagePath: AppAssets.morningAzkar,
-                  title: 'Morning Azkar',
-                  onTap: () => context.push(
-                    AppRoutes.azkarType(AzkarType.morning),
-                  ),
-                ),
-              ),
+              Expanded(child: _buildCard(context, AzkarType.morning)),
+              SizedBox(width: 12.w),
+              Expanded(child: _buildCard(context, AzkarType.evening)),
+            ],
+          ),
+          SizedBox(height: 12.h),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: _buildCard(context, AzkarType.sleep)),
+              SizedBox(width: 12.w),
+              Expanded(child: _buildCard(context, AzkarType.prayer)),
             ],
           ),
         ],
       ),
     );
   }
+
+  Widget _buildCard(BuildContext context, AzkarType type) {
+    return _AzkarCard(
+      type: type,
+      onTap: () => context.push(AppRoutes.azkarType(type)),
+    );
+  }
 }
 
 class _AzkarCard extends StatelessWidget {
-  const _AzkarCard({
-    required this.imagePath,
-    required this.title,
-    required this.onTap,
-  });
+  const _AzkarCard({required this.type, required this.onTap});
 
-  final String imagePath;
-  final String title;
+  final AzkarType type;
   final VoidCallback onTap;
 
   @override
@@ -70,7 +62,7 @@ class _AzkarCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: AspectRatio(
-        aspectRatio: 0.63,
+        aspectRatio: 0.95,
         child: Container(
           decoration: BoxDecoration(
             color: AppColors.black.withValues(alpha: 0.92),
@@ -84,17 +76,22 @@ class _AzkarCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Padding(
-                  padding: EdgeInsets.fromLTRB(6.w, 10.h, 6.w, 0),
-                  child: Image.asset(
-                    imagePath,
-                    fit: BoxFit.contain,
-                  ),
+                  padding: EdgeInsets.fromLTRB(8.w, 12.h, 8.w, 0),
+                  child: type.imagePath != null
+                      ? Image.asset(type.imagePath!, fit: BoxFit.contain)
+                      : Center(
+                          child: Icon(
+                            type.icon,
+                            size: 48.sp,
+                            color: AppColors.primary,
+                          ),
+                        ),
                 ),
               ),
               Padding(
                 padding: EdgeInsets.fromLTRB(8.w, 0, 8.w, 12.h),
                 child: Text(
-                  title,
+                  type.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,

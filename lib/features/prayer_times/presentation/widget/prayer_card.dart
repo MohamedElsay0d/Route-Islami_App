@@ -23,8 +23,8 @@ class PrayerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final time = DateFormat('hh:mm').format(prayer.time);
-    final period = prayer.time.hour < 12 ? 'AM' : 'PM';
+    final time = DateFormat('h:mm', 'ar').format(prayer.time);
+    final period = prayer.time.hour < 12 ? 'ص' : 'م';
 
     return Container(
       width: width,
@@ -59,7 +59,7 @@ class PrayerCard extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
-            isNext ? prayer.name.toUpperCase() : prayer.name,
+            prayer.name,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,

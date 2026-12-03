@@ -23,7 +23,7 @@ class PrayerTimesTab extends StatelessWidget {
 
       return Center(
         child: Text(
-          controller.error ?? 'No prayer times available.',
+          controller.error ?? 'لا توجد مواقيت صلاة متاحة حاليًا.',
           textAlign: TextAlign.center,
           style: const TextStyle(color: AppColors.white),
         ),

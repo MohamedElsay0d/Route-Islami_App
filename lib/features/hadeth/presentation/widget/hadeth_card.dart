@@ -13,10 +13,7 @@ class HadethCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(
-        horizontal: 5.w,
-        vertical: 12.h,
-      ),
+      margin: EdgeInsets.symmetric(horizontal: 5.w, vertical: 12.h),
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: AppColors.primary,
@@ -25,10 +22,7 @@ class HadethCard extends StatelessWidget {
       child: Column(
         children: [
           Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: 12.w,
-              vertical: 8.h,
-            ),
+            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
             child: Row(
               children: [
                 Image.asset(
@@ -89,4 +83,3 @@ class HadethCard extends StatelessWidget {
     );
   }
 }
-

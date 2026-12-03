@@ -31,8 +31,8 @@ class RadioTab extends StatelessWidget {
               labelPadding: EdgeInsets.zero,
               labelStyle: AppTextStyles.titleMedium,
               tabs: [
-                Tab(text: "Radio"),
-                Tab(text: "Reciter"),
+                Tab(text: 'الإذاعات'),
+                Tab(text: 'القرّاء'),
               ],
             ),
           ),

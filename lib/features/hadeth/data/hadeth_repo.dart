@@ -17,9 +17,9 @@ class HadethRepo {
       jsonString = jsonString.replaceFirst('\uFEFF', '');
       jsonString = jsonString.trim();
 
-       lines = jsonString.split('\n');
-       title = lines.first.trim();
-       content = lines.skip(1).join('\n').trim();
+      lines = jsonString.split('\n');
+      title = lines.first.trim();
+      content = lines.skip(1).join('\n').trim();
       return HadethModel(id, title, content);
     });
     return Future.wait(hadethList);

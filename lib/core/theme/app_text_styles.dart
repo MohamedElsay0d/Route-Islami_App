@@ -99,10 +99,7 @@ abstract class AppTextStyles {
     labelLarge: labelLarge,
     labelMedium: labelMedium,
     labelSmall: labelSmall,
-  ).apply(
-    bodyColor: AppColors.black,
-    displayColor: AppColors.black,
-  );
+  ).apply(bodyColor: AppColors.black, displayColor: AppColors.black);
   static final TextTheme darkTextTheme = const TextTheme(
     headlineLarge: headlineLarge,
     headlineMedium: headlineMedium,
@@ -116,8 +113,5 @@ abstract class AppTextStyles {
     labelLarge: labelLarge,
     labelMedium: labelMedium,
     labelSmall: labelSmall,
-  ).apply(
-    bodyColor: AppColors.white,
-    displayColor: AppColors.white,
-  );
+  ).apply(bodyColor: AppColors.white, displayColor: AppColors.white);
 }

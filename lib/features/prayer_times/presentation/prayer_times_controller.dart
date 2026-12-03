@@ -5,7 +5,6 @@ import 'package:islami_app/features/prayer_times/data/prayer_times_repo.dart';
 import 'package:islami_app/features/prayer_times/model/pray_model.dart';
 import 'package:islami_app/features/prayer_times/model/prayer_time_model.dart';
 
-
 class PrayerTimesController extends ChangeNotifier {
   PrayerTimesController(this._repo) {
     _timer = Timer.periodic(const Duration(seconds: 1), (_) => _onTick());
@@ -26,8 +25,7 @@ class PrayerTimesController extends ChangeNotifier {
   PrayerTimesModel? get today => _today;
   PrayerModel? get tomorrowFajr => _tomorrowFajr;
 
-  List<PrayerModel> get prayers =>
-      _today?.prayers ?? const <PrayerModel>[];
+  List<PrayerModel> get prayers => _today?.prayers ?? const <PrayerModel>[];
 
   bool get isLoading => _isLoading;
   bool get isMuted => _isMuted;
@@ -99,7 +97,7 @@ class PrayerTimesController extends ChangeNotifier {
 
       _today = results[0];
       _tomorrowFajr = results[1].prayers.firstWhere(
-        (prayer) => prayer.name == 'Fajr',
+        (prayer) => prayer.name == 'الفجر',
       );
       _now = DateTime.now();
 

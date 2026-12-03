@@ -1,9 +1,5 @@
 class AzkarItem {
-  const AzkarItem({
-    required this.id,
-    required this.text,
-    required this.count,
-  });
+  const AzkarItem({required this.id, required this.text, required this.count});
 
   final String id;
   final String text;

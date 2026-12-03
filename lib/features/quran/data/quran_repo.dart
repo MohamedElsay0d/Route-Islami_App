@@ -1,28 +1,20 @@
-import 'dart:convert';
-
-import 'package:flutter/services.dart';
-import 'package:islami_app/core/constants/app_assets.dart';
 import 'package:islami_app/features/quran/model/sura_model.dart';
+import 'package:qcf_quran_plus/qcf_quran_plus.dart';
 
 class QuranRepo {
   Future<List<SuraModel>> getSuras() async {
-    final jsonString = await rootBundle.loadString(AppAssets.surasJson);
-    final jsonList = jsonDecode(jsonString) as List<dynamic>;
+    return List<SuraModel>.generate(114, (index) {
+      final number = index + 1;
 
-    return jsonList
-        .map((item) => SuraModel.fromJson(item as Map<String, dynamic>))
-        .toList(growable: false);
+      return SuraModel(
+        number: number,
+        arabicName: getSurahNameArabic(number),
+        ayahCount: getVerseCount(number),
+        startPage: getPageNumber(number, 1),
+        revelationPlace: getPlaceOfRevelation(number) == 'Makkah'
+            ? 'مكية'
+            : 'مدنية',
+      );
+    }, growable: false);
   }
-
-  Future<List<String>> getSuraAyat(int suraNumber) async {
-    final content = await rootBundle.loadString(
-      '${AppAssets.surasTextPath}/$suraNumber.txt',
-    );
-    return content
-        .replaceFirst('\uFEFF', '')
-        .split(RegExp(r'\r?\n'))
-        .map((line) => line.trim())
-        .where((line) => line.isNotEmpty)
-        .toList(growable: false);
-  } 
 }
