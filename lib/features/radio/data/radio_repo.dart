@@ -19,8 +19,7 @@ class RadioRepo {
     final radios = json['radios'] as List<dynamic>? ?? const [];
     return radios
         .map(
-          (toElement) =>
-              RadioModel.fromJson(toElement as Map<String, dynamic>),
+          (toElement) => RadioModel.fromJson(toElement as Map<String, dynamic>),
         )
         .toList(growable: false);
   }
@@ -45,28 +44,26 @@ class RadioRepo {
       response = await _client.get(url).timeout(_timeOut);
     } on TimeoutException {
       throw const RadioApiException(
-        'Request timed out. Check your connection.',
+        'انتهت مدة الطلب. تحقق من اتصالك بالإنترنت.',
       );
     } catch (error) {
-      throw RadioApiException('Network error: $error');
+      throw RadioApiException('خطأ في الشبكة: $error');
     }
 
     if (response.statusCode != 200) {
-      throw RadioApiException(
-        'Request failed with status ${response.statusCode}.',
-      );
+      throw RadioApiException('فشل الطلب برمز الحالة ${response.statusCode}.');
     }
 
     try {
       final decoded = jsonDecode(utf8.decode(response.bodyBytes));
 
       if (decoded is! Map<String, dynamic>) {
-        throw const RadioApiException('Unexpected response format.');
+        throw const RadioApiException('صيغة الاستجابة غير متوقعة.');
       }
 
       return decoded;
     } on FormatException {
-      throw const RadioApiException('Invalid JSON response.');
+      throw const RadioApiException('تعذّر قراءة بيانات الإذاعات.');
     }
   }
 

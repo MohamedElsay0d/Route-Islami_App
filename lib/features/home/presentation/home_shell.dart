@@ -57,7 +57,7 @@ class HomeShell extends StatelessWidget {
               width: 27.w,
               height: 27.h,
             ),
-            label: 'Quran',
+            label: 'القرآن',
           ),
           BottomNavigationBarItem(
             icon: SvgPicture.asset(
@@ -65,7 +65,7 @@ class HomeShell extends StatelessWidget {
               width: 27.w,
               height: 27.h,
             ),
-            label: 'Hadeth',
+            label: 'الحديث',
           ),
           BottomNavigationBarItem(
             icon: SvgPicture.asset(
@@ -73,7 +73,7 @@ class HomeShell extends StatelessWidget {
               width: 27.w,
               height: 27.h,
             ),
-            label: 'Sebha',
+            label: 'السبحة',
           ),
           BottomNavigationBarItem(
             icon: SvgPicture.asset(
@@ -81,7 +81,7 @@ class HomeShell extends StatelessWidget {
               width: 27.w,
               height: 27.h,
             ),
-            label: 'Radio',
+            label: 'الإذاعة',
           ),
           BottomNavigationBarItem(
             icon: SvgPicture.asset(
@@ -89,7 +89,7 @@ class HomeShell extends StatelessWidget {
               width: 20.w,
               height: 20.h,
             ),
-            label: 'Time',
+            label: 'الصلاة',
           ),
         ],
       ),

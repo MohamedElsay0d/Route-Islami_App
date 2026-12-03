@@ -4,7 +4,7 @@ class SearchField extends StatefulWidget {
   const SearchField({
     super.key,
     required this.onChange,
-    this.hintText = 'Sura Name',
+    this.hintText = 'اسم السورة',
   });
 
   final ValueChanged<String> onChange;
@@ -43,7 +43,7 @@ class _SearchFieldState extends State<SearchField> {
                 textEditingController.clear();
                 widget.onChange('');
               },
-              tooltip: 'Clear',
+              tooltip: 'مسح',
               icon: Icon(Icons.close, color: colorScheme.primary),
             );
           },

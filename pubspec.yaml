@@ -1,14 +1,15 @@
 name: islami_app
-description: "A new Flutter project."
+description: "Sakina — Quran, Azkar & Prayer Times."
 publish_to: 'none'
-version: 0.1.0+1
+version: 1.1.1+3
 
 environment:
   sdk: ^3.13.4
 
 dependencies:
-  adhan: ^2.0.0+1
   flutter:
+    sdk: flutter
+  flutter_localizations:
     sdk: flutter
   flutter_screenutil: ^5.9.3
   flutter_svg: ^2.3.2
@@ -19,25 +20,21 @@ dependencies:
   carousel_slider: ^5.1.2
   http: ^1.6.0
   just_audio: ^0.10.6
+  qcf_quran_plus: 0.1.1
 
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
-  flutter_native_splash: ^2.4.8
   flutter_launcher_icons: ^0.14.4
-  mocktail: ^1.0.5
 
 flutter:
   uses-material-design: true
   assets:
     - assets/images/PNG/
-    - assets/images/SVG/
     - assets/images/PNG/onboarding/
-    - assets/data/quran/
     - assets/data/hadeth/
-    - assets/data/quran/suras/
     - assets/images/PNG/home_taps_background/
     - assets/images/SVG/icons/
   fonts:
@@ -45,3 +42,22 @@ flutter:
       fonts:
         - asset: assets/fonts/JannalLTBold.ttf
           weight: 700
+
+flutter_launcher_icons:
+  android: "ic_launcher"
+  ios: true
+  image_path: "assets/icon/app_icon.png"
+  min_sdk_android: 21
+  remove_alpha_ios: true
+  adaptive_icon_background: "#16130E"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  web:
+    generate: true
+    image_path: "assets/icon/app_icon.png"
+    background_color: "#16130E"
+    theme_color: "#E2BE7F"
+  windows:
+    generate: true
+    image_path: "assets/icon/app_icon.png"
+    icon_size: 256
+

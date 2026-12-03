@@ -14,13 +14,13 @@ class OnboardingPageView extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Image.asset(page.image),
-           SizedBox(height: 20.h),
+          SizedBox(height: 20.h),
           Text(
             page.title,
             style: textTheme.headlineSmall,
             textAlign: TextAlign.center,
           ),
-           SizedBox(height: 40.h),
+          SizedBox(height: 40.h),
           if (page.subtitle.isNotEmpty) ...[
             const SizedBox(height: 24),
             Text(

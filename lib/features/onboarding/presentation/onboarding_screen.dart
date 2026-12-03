@@ -70,7 +70,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       alignment: AlignmentDirectional.centerStart,
                       child: TextButton(
                         onPressed: _finishOnboarding,
-                        child: const Text('Skip'),
+                        child: const Text('تخطي'),
                       ),
                     ),
             ),
@@ -91,7 +91,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 (_currentIndex > 0)
-                    ? TextButton(onPressed: _previousPage, child: Text('Back'))
+                    ? TextButton(
+                        onPressed: _previousPage,
+                        child: Text('السابق'),
+                      )
                     : SizedBox(width: 70.w),
                 DotsIndicator(
                   count: OnboardingRepo.pages.length,
@@ -101,7 +104,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   onPressed: _isFinishing
                       ? null
                       : (isLastPage ? _finishOnboarding : _nextPage),
-                  child: Text(isLastPage ? 'Finish' : 'Next'),
+                  child: Text(isLastPage ? 'ابدأ' : 'التالي'),
                 ),
               ],
             ),

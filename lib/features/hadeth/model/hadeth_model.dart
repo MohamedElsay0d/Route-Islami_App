@@ -4,6 +4,4 @@ class HadethModel {
   final String content;
 
   const HadethModel(this.number, this.title, this.content);
-
-
 }

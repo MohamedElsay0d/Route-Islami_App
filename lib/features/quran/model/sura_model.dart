@@ -1,22 +1,15 @@
 class SuraModel {
-  final int number;
-  final String arabicName;
-  final String englishName;
-  final int ayahCount;
-
   const SuraModel({
     required this.number,
     required this.arabicName,
-    required this.englishName,
     required this.ayahCount,
+    required this.startPage,
+    required this.revelationPlace,
   });
 
-  factory SuraModel.fromJson(Map<String, dynamic> json) {
-    return SuraModel(
-      number: json['number'] as int,
-      arabicName: json['arabicName'] as String,
-      englishName: json['englishName'] as String,
-      ayahCount: json['ayahCount'] as int,
-    );
-  }
+  final int number;
+  final String arabicName;
+  final int ayahCount;
+  final int startPage;
+  final String revelationPlace;
 }

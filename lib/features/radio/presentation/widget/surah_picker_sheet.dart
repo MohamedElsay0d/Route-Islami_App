@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:islami_app/core/theme/app_colors.dart';
 import 'package:islami_app/core/theme/app_text_styles.dart';
+import 'package:islami_app/core/utils/arabic_numbers.dart';
 import 'package:islami_app/features/quran/model/sura_model.dart';
 import 'package:islami_app/features/quran/presentation/quran_controller.dart';
 import 'package:islami_app/features/radio/model/moshaf_model.dart';
@@ -108,7 +109,7 @@ class _SurahPickerSheetState extends State<SurahPickerSheet> {
                         ),
                         SizedBox(height: 2.h),
                         Text(
-                          'Choose a surah',
+                          'اختر السورة',
                           style: AppTextStyles.bodySmall.copyWith(
                             color: AppColors.white.withValues(alpha: 0.55),
                           ),
@@ -151,8 +152,7 @@ class _SurahPickerSheetState extends State<SurahPickerSheet> {
                       selected: isSelected,
                       onSelected: (_) => setState(() => _moshaf = moshaf),
                       showCheckmark: false,
-                      backgroundColor:
-                          AppColors.white.withValues(alpha: 0.06),
+                      backgroundColor: AppColors.white.withValues(alpha: 0.06),
                       selectedColor: AppColors.primary,
                       side: BorderSide(
                         color: isSelected
@@ -163,8 +163,7 @@ class _SurahPickerSheetState extends State<SurahPickerSheet> {
                         borderRadius: BorderRadius.circular(20.r),
                       ),
                       padding: EdgeInsets.symmetric(horizontal: 8.w),
-                      materialTapTargetSize:
-                          MaterialTapTargetSize.shrinkWrap,
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     );
                   },
                 ),
@@ -192,16 +191,18 @@ class _SurahPickerSheetState extends State<SurahPickerSheet> {
                 itemBuilder: (context, index) {
                   final surahNumber = _moshaf.surahList[index];
                   final sura = surasByNumber[surahNumber];
-                  final isCurrent = isCurrentMoshaf &&
+                  final isCurrent =
+                      isCurrentMoshaf &&
                       widget.activeSurahNumber == surahNumber;
 
                   return _SurahTile(
                     number: surahNumber,
                     sura: sura,
                     isCurrent: isCurrent,
-                    onTap: () => Navigator.of(context).pop<SurahSelection>(
-                      (moshaf: _moshaf, surahNumber: surahNumber),
-                    ),
+                    onTap: () => Navigator.of(context).pop<SurahSelection>((
+                      moshaf: _moshaf,
+                      surahNumber: surahNumber,
+                    )),
                   );
                 },
               ),
@@ -243,7 +244,7 @@ class _SurahTile extends StatelessWidget {
               SizedBox(
                 width: 34.w,
                 child: Text(
-                  number.toString().padLeft(2, '0'),
+                  toArabicDigits(number),
                   style: AppTextStyles.labelMedium.copyWith(
                     color: isCurrent
                         ? AppColors.primary
@@ -253,7 +254,7 @@ class _SurahTile extends StatelessWidget {
               ),
               Expanded(
                 child: Text(
-                  sura?.englishName ?? 'Surah $number',
+                  sura?.arabicName ?? 'سورة ${toArabicDigits(number)}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.titleSmall.copyWith(color: titleColor),
@@ -262,17 +263,15 @@ class _SurahTile extends StatelessWidget {
               if (sura != null) ...[
                 SizedBox(width: 12.w),
                 Text(
-                  sura!.arabicName,
-                  style: AppTextStyles.titleMedium.copyWith(
-                    color: titleColor,
+                  '${toArabicDigits(sura!.ayahCount)} آية',
+                  style: AppTextStyles.labelMedium.copyWith(
+                    color: AppColors.white.withValues(alpha: 0.45),
                   ),
                 ),
               ],
               SizedBox(width: 10.w),
               Icon(
-                isCurrent
-                    ? Icons.graphic_eq_rounded
-                    : Icons.play_arrow_rounded,
+                isCurrent ? Icons.graphic_eq_rounded : Icons.play_arrow_rounded,
                 color: isCurrent
                     ? AppColors.primary
                     : AppColors.white.withValues(alpha: 0.25),

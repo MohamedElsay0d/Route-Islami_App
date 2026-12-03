@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:islami_app/core/services/sharedpreferences_service.dart';
+import 'package:islami_app/features/azkar/model/azkar_type.dart';
+import 'package:islami_app/features/azkar/presentation/azkar_screen.dart';
 import 'package:islami_app/features/hadeth/presentation/hadeth_tab.dart';
 import 'package:islami_app/features/home/presentation/home_shell.dart';
 import 'package:islami_app/features/onboarding/presentation/onboarding_screen.dart';
@@ -18,7 +20,9 @@ abstract final class AppRoutes {
   static const String radio = '/radio';
   static const String sebha = '/sebha';
   static const String prayerTimes = '/prayerTimes';
+  static const String azkar = '/azkar';
   static String suraDetails(int number) => '$quran/sura/$number';
+  static String azkarType(AzkarType type) => '$azkar/${type.name}';
 }
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -33,6 +37,18 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutes.onBoarding,
         builder: (context, state) => const OnboardingScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.azkar,
+        redirect: (context, state) => AppRoutes.azkarType(AzkarType.morning),
+      ),
+      GoRoute(
+        path: '${AppRoutes.azkar}/:type',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) {
+          final type = AzkarType.fromSegment(state.pathParameters['type']);
+          return AzkarScreen(type: type);
+        },
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
