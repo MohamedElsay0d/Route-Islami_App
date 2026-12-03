@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CardButton extends StatelessWidget {
-  const CardButton({super.key, 
+  const CardButton({
+    super.key,
     required this.icon,
     required this.color,
     this.onTap,

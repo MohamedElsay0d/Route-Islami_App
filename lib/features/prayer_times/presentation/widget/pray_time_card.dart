@@ -64,7 +64,7 @@ class PrayTimeCard extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        'Pray Time',
+                        'مواقيت الصلاة',
                         style: TextStyle(
                           fontFamily: AppTextStyles.fontFamily,
                           fontSize: w * 0.064,
@@ -113,7 +113,7 @@ class PrayTimeCard extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              'Next Pray - $countdown',
+                              'الصلاة القادمة • $countdown',
                               style: TextStyle(
                                 fontFamily: AppTextStyles.fontFamily,
                                 fontSize: w * 0.048,
@@ -152,12 +152,12 @@ class PrayTimeCard extends StatelessWidget {
 }
 
 String _twoLineDate(String value) {
-  final parts = value.split(' ');
+  final firstSpace = value.indexOf(' ');
 
-  if (parts.length < 3) return value;
+  if (firstSpace <= 0) return value;
 
-  final month = parts[1].replaceAll(',', '');
-  return '${parts[0]} $month,\n${parts[2]}';
+  return '${value.substring(0, firstSpace)}\n'
+      '${value.substring(firstSpace + 1)}';
 }
 
 class _DateText extends StatelessWidget {

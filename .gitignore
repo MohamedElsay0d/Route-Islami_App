@@ -44,5 +44,8 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
+# Built APKs are too large for GitHub
+/release/*.apk
+
 # Widget Preview related
 .widget_preview/

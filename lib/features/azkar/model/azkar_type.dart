@@ -3,27 +3,50 @@ import 'package:islami_app/core/constants/app_assets.dart';
 
 enum AzkarType {
   morning,
-  evening;
+  evening,
+  sleep,
+  prayer;
 
-  String get title =>
-      this == AzkarType.morning ? 'Morning Azkar' : 'Evening Azkar';
+  String get title => switch (this) {
+    AzkarType.morning => 'أذكار الصباح',
+    AzkarType.evening => 'أذكار المساء',
+    AzkarType.sleep => 'أذكار النوم',
+    AzkarType.prayer => 'أذكار الصلاة',
+  };
 
-  String get arabicTitle =>
-      this == AzkarType.morning ? 'أذكار الصباح' : 'أذكار المساء';
+  String get shortTitle => switch (this) {
+    AzkarType.morning => 'الصباح',
+    AzkarType.evening => 'المساء',
+    AzkarType.sleep => 'النوم',
+    AzkarType.prayer => 'الصلاة',
+  };
 
-  String get subtitle => this == AzkarType.morning
-      ? 'بداية يومك بذكر الله وطمأنينة القلب'
-      : 'سكينة المساء وراحة البال قبل النوم';
+  String get arabicTitle => title;
 
-  String get imagePath => this == AzkarType.morning
-      ? AppAssets.morningAzkar
-      : AppAssets.eveningAzkar;
+  String get subtitle => switch (this) {
+    AzkarType.morning => 'بداية يومك بذكر الله وطمأنينة القلب',
+    AzkarType.evening => 'سكينة المساء وراحة البال قبل النوم',
+    AzkarType.sleep => 'أذكار النوم لتهدأ الروح وتطمئن النفس',
+    AzkarType.prayer => 'أذكار الصلاة لتكون حاضر القلب في كل ركعة',
+  };
 
-  IconData get icon => this == AzkarType.morning
-      ? Icons.wb_sunny_rounded
-      : Icons.nightlight_round;
+  String? get imagePath => switch (this) {
+    AzkarType.morning => AppAssets.morningAzkar,
+    AzkarType.evening => AppAssets.eveningAzkar,
+    AzkarType.sleep || AzkarType.prayer => null,
+  };
+
+  IconData get icon => switch (this) {
+    AzkarType.morning => Icons.wb_sunny_rounded,
+    AzkarType.evening => Icons.nightlight_round,
+    AzkarType.sleep => Icons.bedtime_rounded,
+    AzkarType.prayer => Icons.mosque_rounded,
+  };
 
   static AzkarType fromSegment(String? segment) {
-    return segment == 'evening' ? AzkarType.evening : AzkarType.morning;
+    return AzkarType.values.firstWhere(
+      (type) => type.name == segment,
+      orElse: () => AzkarType.morning,
+    );
   }
 }

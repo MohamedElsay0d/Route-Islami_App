@@ -25,7 +25,7 @@ class RecitersListView extends StatelessWidget {
       return RadioMessageView(
         icon: Icons.error_outline,
         message: controller.recitersError!,
-        actionLabel: 'Retry',
+        actionLabel: 'إعادة المحاولة',
         onAction: controller.loadReciters,
       );
     }
@@ -33,7 +33,7 @@ class RecitersListView extends StatelessWidget {
     if (controller.reciters.isEmpty) {
       return const RadioMessageView(
         icon: Icons.mic_none,
-        message: 'No reciters found',
+        message: 'لا يوجد قرّاء متاحون حاليًا',
       );
     }
 
@@ -70,9 +70,7 @@ class RecitersListView extends StatelessWidget {
   ) async {
     if (reciter.moshafModel.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('No surahs available for this reciter.'),
-        ),
+        const SnackBar(content: Text('لا توجد سور متاحة لهذا القارئ.')),
       );
       return;
     }
@@ -93,9 +91,8 @@ class RecitersListView extends StatelessWidget {
     );
 
     if (error != null && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(error)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error)));
     }
   }
 }

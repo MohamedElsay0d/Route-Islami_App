@@ -29,13 +29,11 @@ class QuranController extends ChangeNotifier {
     if (normalizedQuery.isEmpty) return _suras;
 
     return _suras
-        .where((sura) {
-          final arabicName = ArabicNormalizer.normalize(sura.arabicName);
-          final englishName = sura.englishName.toLowerCase();
-
-          return arabicName.contains(normalizedQuery) ||
-              englishName.contains(normalizedQuery);
-        })
+        .where(
+          (sura) =>
+              ArabicNormalizer.normalize(sura.arabicName)
+                  .contains(normalizedQuery),
+        )
         .toList(growable: false);
   }
 
@@ -54,8 +52,8 @@ class QuranController extends ChangeNotifier {
         debugPrint('QuranController._loadRecentSuras: $e');
       }
     } catch (e) {
-      _error = 'QuranController._loadRecentSuras : $e';
-      debugPrint('QuranController._loadRecentSuras: $e');
+      _error = 'تعذّر تحميل قائمة السور. حاول مرة أخرى.';
+      debugPrint('QuranController.load: $e');
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -65,9 +63,7 @@ class QuranController extends ChangeNotifier {
   Future<void> _loadRecentSuras() async {
     final numbers = await recentSurasRepo.getRecentSurasNumbers();
 
-    final surasByNumber = {
-      for (final sura in _suras) sura.number: sura,
-    };
+    final surasByNumber = {for (final sura in _suras) sura.number: sura};
 
     _recentSuras = numbers
         .map((number) => surasByNumber[number])
@@ -75,7 +71,7 @@ class QuranController extends ChangeNotifier {
         .toList(growable: false);
   }
 
-   void search(String value) {
+  void search(String value) {
     if (_query == value) return;
 
     _query = value;
@@ -116,9 +112,9 @@ class QuranController extends ChangeNotifier {
   }
 
   SuraModel? suraByNumber(int number) {
-  for (final sura in _suras) {
-    if (sura.number == number) return sura;
-  }
-  return null;
+    for (final sura in _suras) {
+      if (sura.number == number) return sura;
+    }
+    return null;
   }
 }

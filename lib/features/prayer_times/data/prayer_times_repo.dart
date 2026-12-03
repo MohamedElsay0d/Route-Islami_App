@@ -8,7 +8,7 @@ import 'package:islami_app/features/prayer_times/model/prayer_time_model.dart';
 
 class PrayerTimesRepo {
   PrayerTimesRepo({http.Client? client})
-      : _client = client ?? createIPv4HttpClient();
+    : _client = client ?? createIPv4HttpClient();
 
   static const String _baseUrl = 'https://api.aladhan.com/v1';
   static const Duration _timeOut = Duration(seconds: 15);
@@ -23,12 +23,8 @@ class PrayerTimesRepo {
     final targetDate = date ?? DateTime.now();
     final formattedDate = DateFormat('dd-MM-yyyy').format(targetDate);
 
-    final uri = Uri.parse('$_baseUrl/timingsByCity/$formattedDate').replace(
-      queryParameters: {
-        'city': city,
-        'country': country,
-      },
-    );
+    final uri = Uri.parse('$_baseUrl/timingsByCity/$formattedDate')
+        .replace(queryParameters: {'city': city, 'country': country});
 
     http.Response response;
 
@@ -36,15 +32,15 @@ class PrayerTimesRepo {
       response = await _client.get(uri).timeout(_timeOut);
     } on TimeoutException {
       throw const PrayerTimesApiException(
-        'Request timed out. Check your connection.',
+        'انتهت مدة الطلب. تحقق من اتصالك بالإنترنت.',
       );
     } catch (error) {
-      throw PrayerTimesApiException('Network error: $error');
+      throw PrayerTimesApiException('خطأ في الشبكة: $error');
     }
 
     if (response.statusCode != 200) {
       throw PrayerTimesApiException(
-        'Request failed with status ${response.statusCode}.',
+        'فشل الطلب برمز الحالة ${response.statusCode}.',
       );
     }
 
@@ -52,24 +48,24 @@ class PrayerTimesRepo {
       final decoded = jsonDecode(utf8.decode(response.bodyBytes));
 
       if (decoded is! Map<String, dynamic>) {
-        throw const PrayerTimesApiException('Unexpected response format.');
+        throw const PrayerTimesApiException('صيغة الاستجابة غير متوقعة.');
       }
 
       if (decoded['code'] != 200) {
         throw PrayerTimesApiException(
-          decoded['status']?.toString() ?? 'Unknown API error.',
+          decoded['status']?.toString() ?? 'خطأ غير معروف في الخدمة.',
         );
       }
 
       final data = decoded['data'];
 
       if (data is! Map<String, dynamic>) {
-        throw const PrayerTimesApiException('Unexpected response format.');
+        throw const PrayerTimesApiException('صيغة الاستجابة غير متوقعة.');
       }
 
       return PrayerTimesModel.fromJson(data);
     } on FormatException {
-      throw const PrayerTimesApiException('Invalid JSON response.');
+      throw const PrayerTimesApiException('تعذّر قراءة بيانات المواقيت.');
     }
   }
 

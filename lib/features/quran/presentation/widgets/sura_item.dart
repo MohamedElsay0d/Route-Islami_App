@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:islami_app/core/constants/app_assets.dart';
+import 'package:islami_app/core/theme/app_colors.dart';
+import 'package:islami_app/core/utils/arabic_numbers.dart';
 import 'package:islami_app/features/quran/model/sura_model.dart';
 
 class SuraItem extends StatelessWidget {
-  const SuraItem({
-    super.key,
-    required this.sura,
-    required this.onTap,
-  });
+  const SuraItem({super.key, required this.sura, required this.onTap});
 
   final SuraModel sura;
   final VoidCallback onTap;
@@ -19,10 +17,7 @@ class SuraItem extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 10,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         child: Row(
           children: [
             SizedBox(
@@ -38,7 +33,7 @@ class SuraItem extends StatelessWidget {
                     fit: BoxFit.fill,
                   ),
                   Text(
-                    '${sura.number}',
+                    toArabicDigits(sura.number),
                     style: textTheme.titleMedium,
                   ),
                 ],
@@ -49,13 +44,10 @@ class SuraItem extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    sura.englishName,
-                    style: textTheme.titleLarge,
-                  ),
+                  Text(sura.arabicName, style: textTheme.titleLarge),
                   const SizedBox(height: 4),
                   Text(
-                    '${sura.ayahCount} Verses',
+                    '${toArabicDigits(sura.ayahCount)} آية • ${sura.revelationPlace}',
                     style: textTheme.titleSmall,
                   ),
                 ],
@@ -63,9 +55,8 @@ class SuraItem extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             Text(
-              sura.arabicName,
-              style: textTheme.titleLarge,
-              textAlign: TextAlign.right,
+              'صفحة ${toArabicDigits(sura.startPage)}',
+              style: textTheme.titleSmall?.copyWith(color: AppColors.primary),
             ),
           ],
         ),

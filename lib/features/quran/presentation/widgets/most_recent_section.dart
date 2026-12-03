@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:islami_app/core/constants/app_assets.dart';
 import 'package:islami_app/core/theme/app_colors.dart';
+import 'package:islami_app/core/utils/arabic_numbers.dart';
 import 'package:islami_app/features/quran/model/sura_model.dart';
 
 class MostRecentSection extends StatelessWidget {
@@ -29,7 +30,7 @@ class MostRecentSection extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-          child: Text('Most Recently', style: textTheme.titleMedium),
+          child: Text('آخر ما قرأت', style: textTheme.titleMedium),
         ),
         SizedBox(
           height: 150,
@@ -60,7 +61,7 @@ class MostRecentSection extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  sura.englishName,
+                                  sura.arabicName,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: textTheme.titleLarge?.copyWith(
@@ -69,18 +70,20 @@ class MostRecentSection extends StatelessWidget {
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  sura.arabicName,
+                                  '${toArabicDigits(sura.ayahCount)} آية • ${sura.revelationPlace}',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: textTheme.titleMedium?.copyWith(
+                                  style: textTheme.titleSmall?.copyWith(
                                     color: AppColors.black,
                                   ),
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  '${sura.ayahCount} Verses',
+                                  'صفحة ${toArabicDigits(sura.startPage)}',
                                   style: textTheme.titleSmall?.copyWith(
-                                    color: AppColors.black,
+                                    color: AppColors.black.withValues(
+                                      alpha: 0.7,
+                                    ),
                                   ),
                                 ),
                               ],

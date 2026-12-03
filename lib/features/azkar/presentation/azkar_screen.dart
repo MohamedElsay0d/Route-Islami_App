@@ -37,8 +37,7 @@ class _AzkarScreenState extends State<AzkarScreen> {
   int get _completedCount =>
       _items.where((item) => _doneFor(item) >= item.count).length;
 
-  double get _progress =>
-      _items.isEmpty ? 0 : _completedCount / _items.length;
+  double get _progress => _items.isEmpty ? 0 : _completedCount / _items.length;
 
   void _selectType(AzkarType type) {
     if (type == _type) return;
@@ -228,40 +227,20 @@ class _TopBar extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(14.w, 6.h, 14.w, 6.h),
       child: Row(
         children: [
-          _CircleButton(
-            icon: Icons.arrow_back_ios_new_rounded,
-            onTap: onBack,
-          ),
+          _CircleButton(icon: Icons.arrow_back_ios_new_rounded, onTap: onBack),
           Expanded(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  'الأذكار',
-                  style: TextStyle(
-                    fontFamily: AppTextStyles.fontFamily,
-                    fontSize: 20.sp,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.primary,
-                  ),
-                ),
-                Text(
-                  'Azkar',
-                  style: TextStyle(
-                    fontFamily: AppTextStyles.fontFamily,
-                    fontSize: 9.sp,
-                    letterSpacing: 3,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.primary.withValues(alpha: 0.55),
-                  ),
-                ),
-              ],
+            child: Text(
+              'الأذكار',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontFamily: AppTextStyles.fontFamily,
+                fontSize: 20.sp,
+                fontWeight: FontWeight.w700,
+                color: AppColors.primary,
+              ),
             ),
           ),
-          _CircleButton(
-            icon: Icons.restart_alt_rounded,
-            onTap: onReset,
-          ),
+          _CircleButton(icon: Icons.restart_alt_rounded, onTap: onReset),
         ],
       ),
     );
@@ -285,9 +264,7 @@ class _CircleButton extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: Colors.white.withValues(alpha: 0.05),
-          border: Border.all(
-            color: AppColors.primary.withValues(alpha: 0.3),
-          ),
+          border: Border.all(color: AppColors.primary.withValues(alpha: 0.3)),
         ),
         child: Icon(icon, color: AppColors.primary, size: 18.sp),
       ),
@@ -321,9 +298,7 @@ class _AzkarHero extends StatelessWidget {
           end: Alignment.bottomRight,
           colors: [Color(0xFF322816), Color(0xFF191610)],
         ),
-        border: Border.all(
-          color: AppColors.primary.withValues(alpha: 0.32),
-        ),
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.32)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.35),
@@ -345,7 +320,7 @@ class _AzkarHero extends StatelessWidget {
                     Icon(type.icon, size: 14.sp, color: AppColors.primary),
                     SizedBox(width: 6.w),
                     Text(
-                      type.title,
+                      type.shortTitle,
                       style: TextStyle(
                         fontFamily: AppTextStyles.fontFamily,
                         fontSize: 10.sp,
@@ -426,12 +401,26 @@ class _AzkarHero extends StatelessWidget {
             ),
           ),
           SizedBox(width: 8.w),
-          Image.asset(
-            type.imagePath,
-            width: 118.w,
-            height: 118.w,
-            fit: BoxFit.contain,
-          ),
+          if (type.imagePath != null)
+            Image.asset(
+              type.imagePath!,
+              width: 118.w,
+              height: 118.w,
+              fit: BoxFit.contain,
+            )
+          else
+            Container(
+              width: 112.w,
+              height: 112.w,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.primary.withValues(alpha: 0.08),
+                border: Border.all(
+                  color: AppColors.primary.withValues(alpha: 0.3),
+                ),
+              ),
+              child: Icon(type.icon, size: 52.w, color: AppColors.primary),
+            ),
         ],
       ),
     );
@@ -446,26 +435,22 @@ class _TypeSwitch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.all(4.w),
-      decoration: BoxDecoration(
-        color: const Color(0xFF1B1813),
-        borderRadius: BorderRadius.circular(18.r),
-        border: Border.all(
-          color: AppColors.primary.withValues(alpha: 0.16),
-        ),
-      ),
-      child: Row(
-        children: [
-          for (final option in AzkarType.values)
-            Expanded(
-              child: _TypeButton(
-                type: option,
-                selected: option == type,
-                onTap: () => onChanged(option),
-              ),
-            ),
-        ],
+    return SizedBox(
+      height: 46.h,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        physics: const BouncingScrollPhysics(),
+        itemCount: AzkarType.values.length,
+        separatorBuilder: (context, index) => SizedBox(width: 8.w),
+        itemBuilder: (context, index) {
+          final option = AzkarType.values[index];
+
+          return _TypeButton(
+            type: option,
+            selected: option == type,
+            onTap: () => onChanged(option),
+          );
+        },
       ),
     );
   }
@@ -489,7 +474,7 @@ class _TypeButton extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 220),
-        padding: EdgeInsets.symmetric(vertical: 10.h),
+        padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 10.h),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(14.r),
           gradient: selected
@@ -510,7 +495,7 @@ class _TypeButton extends StatelessWidget {
             ),
             SizedBox(width: 6.w),
             Text(
-              type == AzkarType.morning ? 'الصباح' : 'المساء',
+              type.shortTitle,
               style: TextStyle(
                 fontFamily: AppTextStyles.fontFamily,
                 fontSize: 13.sp,

@@ -33,7 +33,7 @@ class QuranTab extends StatelessWidget {
                   const SizedBox(height: 12),
                   ElevatedButton(
                     onPressed: controller.load,
-                    child: const Text('Retry'),
+                    child: const Text('إعادة المحاولة'),
                   ),
                 ],
               ),
@@ -45,7 +45,7 @@ class QuranTab extends StatelessWidget {
               suras: controller.recentSuras,
               onTap: (sura) {
                 context.push(AppRoutes.suraDetails(sura.number), extra: sura);
-                controller.addToRecent;
+                controller.addToRecent(sura);
               },
               onLongPress: controller.removeRecent,
             ),
@@ -54,14 +54,14 @@ class QuranTab extends StatelessWidget {
             child: Align(
               alignment: AlignmentDirectional.centerStart,
               child: Text(
-                'Sura List',
+                'قائمة السور',
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
           ),
           Expanded(
             child: suras.isEmpty
-                ? const Center(child: Text('No Sura found'))
+                ? const Center(child: Text('لا توجد سور مطابقة'))
                 : ListView.separated(
                     padding: const EdgeInsets.only(bottom: 16),
                     itemCount: suras.length,
